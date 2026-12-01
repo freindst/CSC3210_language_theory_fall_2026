@@ -107,7 +107,7 @@
   (lambda (obj_name property_name)
     (letrec
       (
-        (obj_id (resolve_env environment obj_name))
+        (obj_id (value_to_string (resolve_env environment obj_name)))
         (heap_item (read_heap_item obj_id))
       )
       (resolve heap_item property_name)

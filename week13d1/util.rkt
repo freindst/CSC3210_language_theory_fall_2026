@@ -272,12 +272,14 @@
   value_to_string
   (lambda (value)
     (cond
+      ((void? value) (displayln "this is a void value"))
       ((equal? 'bool (car value)) (if (cadr value) "True" "False"))
       ((equal? 'num (car value)) (number->string (cadr value)))
       ((equal? 'str (car value)) (cadr value))
       ((equal? 'func (car value)) "<function>")
       ((equal? 'void (car value)) "void")
       ((equal? 'object (car value)) (cadr value))
+      ;(property-exp ((var-exp new_obj) (var-exp width))))
       ;empty type ('#empty '#empty)
       ((equal? 'empty (car value)) "<empty>")
       (else (error (format "Data type error: unknown data type ~a" value)))

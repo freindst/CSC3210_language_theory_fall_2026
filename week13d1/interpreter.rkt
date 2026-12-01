@@ -18,7 +18,8 @@
 ;no other expression are supported, so all will prompt errors
 (define
     process
-    (lambda (parsed-exp) (
+    (lambda (parsed-exp)
+    (
         ;var-exp symbol
         cond
             ((null? parsed-exp) (displayln "ERROR: EMPTY PROGRAM."))
@@ -40,6 +41,16 @@
             ((equal? 'num-exp (car parsed-exp)) (car (cdr parsed-exp)))
             ;(string-exp (str "abc")) -> (str "abc")
             ((equal? 'string-exp (car parsed-exp)) (car (cdr parsed-exp)))
+            ;(property-exp ((var-exp new_obj) (var-exp width)))
+            ((equal? 'property-exp (car parsed-exp))
+                    (get_obj_property
+                        (cadr (car (cadr parsed-exp)))
+                        (cadr (cadr parsed-exp))
+                    )
+            )
+            ((equal? 'method-exp (car parsed-exp))
+
+            )
             ;'(assign-exp ((var-exp a) (num-exp 2)))
             ((and (equal? 'assign-exp (car parsed-exp)) (equal? 'var-exp (car (car (cadr parsed-exp)))))
                 (wolf_env environment (cadr (car (cadr parsed-exp))) (process (cadr (cadr parsed-exp)))))

@@ -33,6 +33,14 @@
           )
         )
       )
+      ((and (equal? (length exp) 3) (equal? (cadr exp) '-->))
+        (list 'method-exp 
+          (list
+            (parse (car exp))
+            (parse (caddr exp))
+          )
+        )
+      )
       ;a math is a triple element list, and the second element is a valid operator
       ;1 + a
       ((and (is_valid_math_op (cadr exp)) (equal? (length exp) 3))
