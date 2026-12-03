@@ -129,4 +129,17 @@
   )
 )
 
+(define
+    get_obj_class
+    (lambda (obj_name)
+        (letrec
+            (
+                (obj_id (value_to_string (resolve_env environment obj_name)))
+                (heap_item (read_heap_item obj_id))
+            )
+            (resolve heap_item "#class")
+        )
+    )
+)
+
 (provide (all-defined-out))

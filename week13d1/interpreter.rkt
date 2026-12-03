@@ -49,7 +49,17 @@
                     )
             )
             ((equal? 'method-exp (car parsed-exp))
-
+                (letrec
+                    (
+                        (class_name (get_obj_class (cadr (car (cadr parsed-exp)))))
+                        (method_name (cadr (cadr parsed-exp)))
+                        (class_definition (resolve_env environment class_name))
+                        (method_definition (resolve (cadr (cadr class_definition)) method_name))
+                    )
+                    ;tag it as a function value, so call-exp can check_type 'func on it
+                    (list 'func method_definition)
+                )
+                
             )
             ;'(assign-exp ((var-exp a) (num-exp 2)))
             ((and (equal? 'assign-exp (car parsed-exp)) (equal? 'var-exp (car (car (cadr parsed-exp)))))
@@ -228,8 +238,13 @@
                     (
                         ;check_type un-wraps (func ...) back to (new-func-exp params body)
                         (func (check_type 'func (process (cadr parsed-exp))))
-                        (function (list 'func-exp 
-                            (create_pair_list '() (cadr func) (caddr parsed-exp))
+                        ;pair each parameter with its argument
+                        (pairs (create_pair_list '() (cadr func) (caddr parsed-exp)))
+                        (function (list 'func-exp
+                            ;a method call also binds this to the object: (method-exp ((var-exp obj) (var-exp method)))
+                            (if (equal? 'method-exp (car (cadr parsed-exp)))
+                                (cons (list '(var-exp this) (car (cadr (cadr parsed-exp)))) pairs)
+                                pairs)
                             (caddr func)
                         ))
                     )
@@ -253,7 +268,7 @@
                         (class-definition (resolve_env environment (cadr (cadr parsed-exp))))
                         (parameters (car (cadr class-definition)))
                         (new-obj  (map (lambda (p) (list p (list 'empty "#empty"))) parameters))
-                        (new-heap-id (create_heap_item new-obj))
+                        (new-heap-id (create_heap_item (cons (list "#class" (cadr (cadr parsed-exp))) new-obj)))
                     )
                     (list 'object new-heap-id)
                 )

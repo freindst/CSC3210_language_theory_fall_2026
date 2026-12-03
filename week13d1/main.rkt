@@ -21,7 +21,7 @@
    ;for the method, the definition of the class method is in the environmet
    '(func size (width height) ((result = (width * height)) (return result)))
    '(fire (call size (4 3)))
-   ;'(fire (call (new_object --> size) ()))
+   '(fire (call (new_obj --> size) ()))
    ;1. parser parse (new_object --> size) into method exp
    ;2. based on the new_object, find out what the class it is
    ;3. update the object so that when we create the object veraible, it stores both the pointer and the type
